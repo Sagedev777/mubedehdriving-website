@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs - Mubedhe Driving School | Frequently Asked Questions</title>
+    <meta name="description" content="Find answers to common questions about Mubedhe Driving School courses, pricing, permit processing, job placement, and training programs in Uganda.">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2295963699870025" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Additional styling for FAQ page */
+        .faq-hero {
+            background: linear-gradient(135deg, rgba(30, 60, 114, 0.9) 0%, rgba(42, 82, 152, 0.9) 100%), url('images/faq-hero.jpg') center/cover;
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .faq-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .faq-hero .tagline {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .faq-search {
+            max-width: 600px;
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .faq-search input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-search i {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+        }
+
+        .faq-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0 3rem;
+        }
+
+        .faq-category {
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .faq-category.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .faq-category:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-section {
+            margin-bottom: 3rem;
+        }
+
+        .faq-section-title {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .faq-section-title i {
+            color: var(--secondary);
+        }
+
+        .faq-accordion {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 1.5rem 2rem;
+            text-align: left;
+            background: #f8f9fa;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question:hover {
+            background: #e6eef9;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .faq-question.active::after {
+            content: '-';
+            color: var(--secondary);
+        }
+
+        .faq-answer {
+            padding: 0 2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            background: white;
+        }
+
+        .faq-answer p {
+            padding: 1.5rem 0;
+            margin: 0;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .faq-answer ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .faq-answer li {
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .quick-contact-faq {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 4rem 0 2rem;
+        }
+
+        .quick-contact-faq h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .popular-questions {
+            background: var(--light);
+            padding: 3rem 0;
+        }
+
+        .popular-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .popular-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--primary);
+        }
+
+        .popular-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .popular-card h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .popular-card h4 i {
+            color: var(--secondary);
+        }
+
+        .faq-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .faq-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .faq-categories {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .faq-category {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+            
+            .faq-question {
+                padding: 1.2rem 1.5rem;
+                font-size: 1rem;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-buttons a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .faq-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .faq-hero .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .faq-section-title {
+                font-size: 1.5rem;
+            }
+            
+            .faq-question {
+                padding: 1rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Mubedhe Driving School Logo">
+                Mubedhe Driving School
+            </div>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- FAQ Hero Section -->
+    <section class="faq-hero">
+        <div class="container">
+            <h1>Frequently Asked Questions</h1>
+            <p class="tagline">Get Answers to Your Driving School Questions 🚗</p>
+            <p>Find quick answers to common questions about courses, pricing, permits, and more</p>
+            
+            <!-- Search Bar -->
+            <div class="faq-search">
+                <input type="text" placeholder="Search for questions... (e.g., 'permit processing', 'payment plans')" id="faqSearch">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="section">
+        <div class="container">
+            <div class="faq-stats">
+                <div class="stat-item">
+                    <span class="stat-number">5,000+</span>
+                    <span class="stat-label">Students Helped</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">95%</span>
+                    <span class="stat-label">Success Rate</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24h</span>
+                    <span class="stat-label">Response Time</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">FAQ Answers</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Categories -->
+    <section class="section">
+        <div class="container">
+            <div class="faq-categories">
+                <div class="faq-category active" data-category="all">
+                    <i class="fas fa-star"></i> All Questions
+                </div>
+                <div class="faq-category" data-category="courses">
+                    <i class="fas fa-graduation-cap"></i> Courses & Training
+                </div>
+                <div class="faq-category" data-category="pricing">
+                    <i class="fas fa-money-bill-wave"></i> Pricing & Payments
+                </div>
+                <div class="faq-category" data-category="permits">
+                    <i class="fas fa-file-alt"></i> Permits & Licensing
+                </div>
+                <div class="faq-category" data-category="career">
+                    <i class="fas fa-briefcase"></i> Job Placement
+                </div>
+                <div class="faq-category" data-category="general">
+                    <i class="fas fa-info-circle"></i> General Info
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Content -->
+    <section class="section">
+        <div class="container">
+            <!-- Courses & Training -->
+            <div class="faq-section" data-category="courses">
+                <h2 class="faq-section-title">
+                    <i class="fas fa-graduation-cap"></i>
+                    Courses & Training
+                </h2>
+                <div class="faq-accordion">
+                    <div class="faq-item">
+                        <button class="faq-question">What courses do you offer?</button>
+                        <div class="faq-answer">
+                            <p>We offer comprehensive driving training programs including:</p>
+                            <ul>
+                                <li><strong>Prime Express:</strong> 5-day intensive training (UGX 930,000)</li>
+                                <li><strong>Prepaid Cash:</strong> Complete package with cash discount (UGX 750,000)</li>
+                                <li><strong>Lessons Only:</strong> Training without permit processing (UGX 450,000)</li>
+                                <li><strong>Defensive Driving:</strong> Advanced safety training (UGX 500,000)</li>
+                                <li><strong>Manual Upgrade:</strong> Automatic to manual conversion (UGX 280,000)</li>
+                                <li><strong>Specialized Training:</strong> Trucks, buses, and heavy equipment</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">How long does the training take?</button>
+                        <div class="faq-answer">
+                            <p>Training duration varies by course:</p>
+                            <ul>
+                                <li><strong>Prime Express:</strong> 5 days intensive (10 hours/day)</li>
+                                <li><strong>Standard Courses:</strong> 2-3 weeks including theory and practice</li>
+                                <li><strong>Weekend Classes:</strong> 4-6 weekends for working students</li>
+                                <li><strong>Fast Track:</strong> As little as 1 week for experienced drivers</li>
+                            </ul>
+                            <p>We offer flexible scheduling to accommodate different needs.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Do you offer weekend classes?</button>
+                        <div class="faq-answer">
+                            <p>Yes! We understand many students work during the week. Our weekend schedule includes:</p>
+                            <ul>
+                                <li><strong>Saturdays:</strong> 8:00 AM - 4:00 PM</li>
+                                <li><strong>Sunday:</strong> Special arrangements available</li>
+                                <li><strong>Evening Classes:</strong> 5:00 PM - 8:00 PM (weekdays)</li>
+                            </ul>
+                            <p>Weekend slots fill quickly, so we recommend early registration.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">What's included in the "Lessons Only" package?</button>
+                        <div class="faq-answer">
+                            <p>The Lessons Only package (UGX 450,000) includes:</p>
+                            <ul>
+                                <li>50 hours of intensive practical training (10 hours/day for 5 days)</li>
+                                <li>Free Learner's Driving License (LDL) if applicable</li>
+                                <li>Professional instruction from certified trainers</li>
+                                <li>Use of modern training vehicles</li>
+                                <li>Flexible scheduling options</li>
+                                <li>Certificate of course completion</li>
+                            </ul>
+                            <p><em>Note: Permit processing is not included in this package.</em></p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Are your instructors certified?</button>
+                        <div class="faq-answer">
+                            <p>Absolutely! All our instructors are:</p>
+                            <ul>
+                                <li>Government-certified by Uganda Driving License System</li>
+                                <li>Minimum 5 years of teaching experience</li>
+                                <li>Trained in defensive driving techniques</li>
+                                <li>Certified in first aid and emergency response</li>
+                                <li>Regularly evaluated for teaching quality</li>
+                                <li>Patient and experienced with nervous beginners</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing & Payments -->
+            <div class="faq-section" data-category="pricing">
+                <h2 class="faq-section-title">
+                    <i class="fas fa-money-bill-wave"></i>
+                    Pricing & Payments
+                </h2>
+                <div class="faq-accordion">
+                    <div class="faq-item">
+                        <button class="faq-question">What payment methods do you accept?</button>
+                        <div class="faq-answer">
+                            <p>We offer multiple convenient payment options:</p>
+                            <ul>
+                                <li><strong>Cash:</strong> UGX cash payments at any branch</li>
+                                <li><strong>Mobile Money:</strong> MTN Mobile Money & Airtel Money</li>
+                                <li><strong>Bank Transfer:</strong> Direct bank transfers</li>
+                                <li><strong>Installments:</strong> Flexible payment plans available</li>
+                                <li><strong>Corporate Billing:</strong> For company-sponsored training</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Can I pay in installments?</button>
+                        <div class="faq-answer">
+                            <p>Yes! We offer flexible payment plans:</p>
+                            <ul>
+                                <li><strong>Prime Express:</strong> 50% deposit (UGX 480,000), balance before completion</li>
+                                <li><strong>Custom Plans:</strong> 3-6 month payment schedules available</li>
+                                <li><strong>Corporate Training:</strong> Custom payment terms for companies</li>
+                                <li><strong>Student Discounts:</strong> Special rates for university students</li>
+                            </ul>
+                            <p>All installment plans require a signed payment agreement.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Are there any hidden charges?</button>
+                        <div class="faq-answer">
+                            <p>No hidden charges! Our prices are transparent and include:</p>
+                            <ul>
+                                <li>All training materials and instruction</li>
+                                <li>Use of training vehicles and fuel</li>
+                                <li>Theory and practical classes</li>
+                                <li>Certificate of completion</li>
+                                <li>Administrative processing</li>
+                            </ul>
+                            <p><strong>Optional extras</strong> (clearly priced):</p>
+                            <ul>
+                                <li>Hostel accommodation: UGX 200,000</li>
+                                <li>Additional practice hours: UGX 50,000/hour</li>
+                                <li>Specialized training: Prices vary</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">What's your refund policy?</button>
+                        <div class="faq-answer">
+                            <p>We offer fair refund policies:</p>
+                            <ul>
+                                <li><strong>Before training starts:</strong> 90% refund (10% admin fee)</li>
+                                <li><strong>After training starts:</strong> 50% of unused portion</li>
+                                <li><strong>School cancellation:</strong> 100% refund</li>
+                                <li><strong>Medical emergencies:</strong> Case-by-case consideration</li>
+                            </ul>
+                            <p>Refunds processed within 14 business days. Documentation may be required.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Permits & Licensing -->
+            <div class="faq-section" data-category="permits">
+                <h2 class="faq-section-title">
+                    <i class="fas fa-file-alt"></i>
+                    Permits & Licensing
+                </h2>
+                <div class="faq-accordion">
+                    <div class="faq-item">
+                        <button class="faq-question">How long does permit processing take?</button>
+                        <div class="faq-answer">
+                            <p>Processing times vary by service:</p>
+                            <ul>
+                                <li><strong>Standard Processing:</strong> 2-3 weeks</li>
+                                <li><strong>Prime Express:</strong> 5-7 business days</li>
+                                <li><strong>Fast Track:</strong> Additional fees apply for expedited service</li>
+                                <li><strong>Manual Applications:</strong> 4-6 weeks (not recommended)</li>
+                            </ul>
+                            <p>We handle all government liaison and paperwork to ensure fastest possible processing.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">What's the difference between 1-year and 3-year permits?</button>
+                        <div class="faq-answer">
+                            <p>Here's the comparison:</p>
+                            <ul>
+                                <li><strong>1-Year Permit (UGX 580,000):</strong>
+                                    <ul>
+                                        <li>Ideal for new drivers</li>
+                                        <li>Standard processing</li>
+                                        <li>Perfect for testing driving as a career</li>
+                                    </ul>
+                                </li>
+                                <li><strong>3-Year Permit (UGX 650,000):</strong>
+                                    <ul>
+                                        <li>Better long-term value</li>
+                                        <li>Ideal for professional drivers</li>
+                                        <li>Less frequent renewals</li>
+                                        <li>Preferred by employers</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">What documents do I need for permit application?</button>
+                        <div class="faq-answer">
+                            <p>Required documents include:</p>
+                            <ul>
+                                <li>Original National ID or Passport</li>
+                                <li>4 recent passport-sized photographs</li>
+                                <li>Medical fitness certificate</li>
+                                <li>Completed application forms (we help with this)</li>
+                                <li>Proof of payment for government fees</li>
+                                <li>For foreigners: Valid work permit and passport</li>
+                            </ul>
+                            <p>We provide complete documentation assistance.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Can foreigners get a Ugandan driving permit?</button>
+                        <div class="faq-answer">
+                            <p>Yes! We assist expatriates and foreign residents with:</p>
+                            <ul>
+                                <li>Conversion of international licenses</li>
+                                <li>New permit applications for foreigners</li>
+                                <li>Documentation guidance for work permit holders</li>
+                                <li>Specialized training for Uganda road conditions</li>
+                                <li>Multi-language instruction available</li>
+                            </ul>
+                            <p>Additional documentation required for foreign applicants.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Placement -->
+            <div class="faq-section" data-category="career">
+                <h2 class="faq-section-title">
+                    <i class="fas fa-briefcase"></i>
+                    Job Placement & Career
+                </h2>
+                <div class="faq-accordion">
+                    <div class="faq-item">
+                        <button class="faq-question">Do you provide job placement after training?</button>
+                        <div class="faq-answer">
+                            <p>Yes! Our job placement service includes:</p>
+                            <ul>
+                                <li><strong>95% Placement Rate:</strong> Most graduates get jobs within 2 weeks</li>
+                                <li><strong>50+ Partner Companies:</strong> Regular job opportunities</li>
+                                <li><strong>Career Counseling:</strong> Personalized job matching</li>
+                                <li><strong>Interview Preparation:</strong> Mock interviews and coaching</li>
+                                <li><strong>Ongoing Support:</strong> 3-month follow-up after placement</li>
+                            </ul>
+                            <p>We're committed to launching your driving career successfully!</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">What types of driving jobs are available?</button>
+                        <div class="faq-answer">
+                            <p>Our graduates find employment in various sectors:</p>
+                            <ul>
+                                <li><strong>Taxi & Public Transport:</strong> Standard and special hire</li>
+                                <li><strong>Logistics & Delivery:</strong> Truck and delivery van drivers</li>
+                                <li><strong>Tourism:</strong> Safari and tour company drivers</li>
+                                <li><strong>Corporate:</strong> Company drivers and chauffeurs</li>
+                                <li><strong>Construction:</strong> Heavy equipment operators</li>
+                                <li><strong>Personal Drivers:</strong> For families and executives</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">What's the average salary for your graduates?</button>
+                        <div class="faq-answer">
+                            <p>Salary ranges vary by position and experience:</p>
+                            <ul>
+                                <li><strong>Entry-level drivers:</strong> UGX 400,000 - 600,000 monthly</li>
+                                <li><strong>Experienced drivers:</strong> UGX 600,000 - 900,000 monthly</li>
+                                <li><strong>Specialized drivers:</strong> UGX 800,000 - 1,200,000 monthly</li>
+                                <li><strong>Tour drivers:</strong> UGX 700,000 - 1,500,000 + tips</li>
+                                <li><strong>Heavy equipment:</strong> UGX 900,000 - 1,800,000 monthly</li>
+                            </ul>
+                            <p>Many positions include benefits like accommodation, meals, and transport allowance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- General Information -->
+            <div class="faq-section" data-category="general">
+                <h2 class="faq-section-title">
+                    <i class="fas fa-info-circle"></i>
+                    General Information
+                </h2>
+                <div class="faq-accordion">
+                    <div class="faq-item">
+                        <button class="faq-question">What are your business hours?</button>
+                        <div class="faq-answer">
+                            <p>Our operating hours are:</p>
+                            <ul>
+                                <li><strong>Monday - Friday:</strong> 8:00 AM - 6:00 PM</li>
+                                <li><strong>Saturday:</strong> 8:00 AM - 4:00 PM</li>
+                                <li><strong>Sunday:</strong> Closed (special appointments available)</li>
+                                <li><strong>Public Holidays:</strong> Limited hours - please call ahead</li>
+                            </ul>
+                            <p>Training sessions may extend beyond these hours based on scheduling.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Do you offer hostel accommodation?</button>
+                        <div class="faq-answer">
+                            <p>Yes! We provide comfortable hostel facilities:</p>
+                            <ul>
+                                <li><strong>Cost:</strong> UGX 200,000 per training period</li>
+                                <li><strong>Location:</strong> Near our main branches</li>
+                                <li><strong>Amenities:</strong> Secure rooms, shared facilities, WiFi</li>
+                                <li><strong>Meals:</strong> Self-catering facilities available</li>
+                                <li><strong>Security:</strong> 24/7 security and supervision</li>
+                            </ul>
+                            <p>Perfect for students from outside Kampala or those needing temporary accommodation.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">What if I fail the driving test?</button>
+                        <div class="faq-answer">
+                            <p>Don't worry! We provide comprehensive support:</p>
+                            <ul>
+                                <li><strong>Free Retraining:</strong> 2 additional days of training at no cost</li>
+                                <li><strong>Re-test Support:</strong> We schedule and prepare you for retests</li>
+                                <li><strong>Focused Practice:</strong> Extra attention on challenging areas</li>
+                                <li><strong>No Additional Fees:</strong> Only government retest fees apply (UGX 50,000)</li>
+                                <li><strong>Success Guarantee:</strong> Most students pass on second attempt</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Can I use my own car for training?</button>
+                        <div class="faq-answer">
+                            <p>Yes, with certain conditions:</p>
+                            <ul>
+                                <li>Vehicle must be properly insured and registered</li>
+                                <li>Instructor approval required for safety standards</li>
+                                <li>10% discount on training fees when using your own vehicle</li>
+                                <li>Fuel and maintenance responsibility remains with owner</li>
+                                <li>Dual controls may need installation (we can assist)</li>
+                            </ul>
+                            <p>Using our training vehicles is recommended for optimal learning experience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Questions -->
+    <section class="popular-questions">
+        <div class="container">
+            <h2 class="section-title">Most Popular Questions</h2>
+            <div class="popular-grid">
+                <div class="popular-card">
+                    <h4><i class="fas fa-question-circle"></i> How do I book the MEDIA OFFER?</h4>
+                    <p>Call during radio/TV broadcasts to secure limited slots. Immediate confirmation and branch reporting required. Special discounted packages available only during media campaigns.</p>
+                </div>
+                <div class="popular-card">
+                    <h4><i class="fas fa-car-crash"></i> What's defensive driving training?</h4>
+                    <p>Advanced course (UGX 500,000) covering accident prevention, emergency response, weather driving, and professional techniques. Certificate provided and insurance discounts eligible.</p>
+                </div>
+                <div class="popular-card">
+                    <h4><i class="fas fa-cogs"></i> How do I upgrade from automatic to manual?</h4>
+                    <p>Take our Manual Upgrade course (UGX 280,000) for comprehensive clutch and gear training, hill start techniques, and certification update. Perfect for expanding your driving capabilities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Contact Section -->
+    <section class="section">
+        <div class="container">
+            <div class="quick-contact-faq">
+                <h3>Still Have Questions? We're Here to Help! 🤗</h3>
+                <p>Can't find the answer you're looking for? Our team is ready to assist you with any questions about our courses, pricing, or services.</p>
+                <div class="contact-buttons">
+                    <a href="tel:+256744253209" class="btn btn-secondary">
+                        <i class="fas fa-phone"></i> Call Now
+                    </a>
+                    <a href="https://wa.me/256744253209" class="btn btn-success" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="contact.html" class="btn btn-primary">
+                        <i class="fas fa-envelope"></i> Email Us
+                    </a>
+                </div>
+                <p style="margin-top: 1rem; opacity: 0.9;">
+                    <i class="fas fa-clock"></i> Average response time: 2 hours during business hours
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-section">
+                <h4>Mubedhe Driving School</h4>
+                <p>Driving is a Necessity — Learn with Mubedhe! We equip you with skills, permits, and jobs for the road ahead.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-phone"></i> +256 744 253 209</p>
+                <p><i class="fas fa-envelope"></i> headoffice@omubedhe.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Kyanja, Kampala - Uganda</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="footer-socials">
+                    <a href="https://www.facebook.com/kbstvug/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com/@omubedhedrivingschool"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://youtu.be/zh6Xp4paSpU"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Mubedhe Driving School. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <button class="whatsapp-btn" onclick="openWhatsApp()">
+        <i class="fab fa-whatsapp"></i>
+    </button>
+
+    <script src="script.js"></script>
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        navMenu.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A') {
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // FAQ Accordion functionality
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                const answer = button.nextElementSibling;
+                
+                // Toggle active class
+                button.classList.toggle('active');
+                
+                // Toggle answer visibility
+                if (button.classList.contains('active')) {
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                    answer.style.padding = '0 2rem';
+                } else {
+                    answer.style.maxHeight = '0';
+                    answer.style.padding = '0 2rem';
+                }
+                
+                // Close other open items in the same section
+                const parentSection = faqItem.closest('.faq-accordion');
+                parentSection.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem) {
+                        item.querySelector('.faq-question').classList.remove('active');
+                        item.querySelector('.faq-answer').style.maxHeight = '0';
+                    }
+                });
+            });
+        });
+
+        // Category filtering
+        document.querySelectorAll('.faq-category').forEach(category => {
+            category.addEventListener('click', () => {
+                // Update active category
+                document.querySelectorAll('.faq-category').forEach(c => c.classList.remove('active'));
+                category.classList.add('active');
+                
+                const selectedCategory = category.getAttribute('data-category');
+                
+                // Show/hide sections
+                document.querySelectorAll('.faq-section').forEach(section => {
+                    if (selectedCategory === 'all' || section.getAttribute('data-category') === selectedCategory) {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Search functionality
+        document.getElementById('faqSearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const question = item.querySelector('.faq-question').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                    // Highlight the section
+                    item.closest('.faq-section').style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // WhatsApp function
+        function openWhatsApp() {
+            const message = encodeURIComponent("Hello! I have a question from your FAQ page.");
+            window.open(`https://wa.me/256744253209?text=${message}`, '_blank');
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
